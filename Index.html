@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MundialBot 2026 - Asistente en Vivo</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Estilo de scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Balón / Trofeo SVG -->
+        <div class="bg-emerald-500/20 p-2 rounded-xl text-emerald-400 border border-emerald-500/30">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-teal-300 to-yellow-300 bg-clip-text text-transparent">MUNDIALBOT 2026</h1>
+          <p class="text-xs text-slate-400 flex items-center gap-1.5">
+            <span class="inline-block w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
+            Asistente Oficial de la Copa del Mundo en Vivo
+          </p>
+        </div>
+      </div>
+      <!-- Insignia de Países Anfitriones -->
+      <div class="hidden sm:flex items-center gap-2 text-xs bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700">
+        <span>🇺🇸 EE.UU.</span>
+        <span class="text-slate-600">•</span>
+        <span>🇲🇽 México</span>
+        <span class="text-slate-600">•</span>
+        <span>🇨🇦 Canadá</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-hidden">
+    
+    <!-- COLUMNA IZQUIERDA: INFORMACIÓN Y PARTIDOS DEL DÍA -->
+    <section class="lg:col-span-4 flex flex-col gap-5 overflow-y-auto max-h-[calc(100vh-8rem)]">
+      <!-- Tarjeta Mundial 2026 -->
+      <div class="bg-gradient-to-br from-slate-900 to-slate-950 p-5 rounded-2xl border border-slate-800 relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl"></div>
+        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-2.5 py-1 rounded-md">Fecha Actual del Torneo</span>
+        <h2 class="text-2xl font-black mt-2 text-slate-100">Jueves, 18 de Junio de 2026</h2>
+        <p class="text-sm text-slate-400 mt-1">¡El evento deportivo más grande del planeta está en marcha!</p>
+        
+        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-800 text-center">
+          <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-2xl font-bold block text-emerald-400">48</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400">Selecciones</span>
+          </div>
+          <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-2xl font-bold block text-emerald-400">104</span>
+            <span class="text-[10px] uppercase tracking-wider text-slate-400">Partidos totales</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta Partidos de Hoy -->
+      <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 flex flex-col">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+          <h3 class="font-bold flex items-center gap-2 text-slate-200">
+            <span class="text-lg">📅</span> Partidos de Hoy (Fecha 2)
+          </h3>
+          <span class="text-xs bg-red-500/10 text-red-400 border border-red-500/20 px-2 py-0.5 rounded-full font-semibold">En Vivo</span>
+        </div>
+        
+        <!-- Lista de Partidos -->
+        <div class="flex flex-col gap-3">
+          <!-- Partido 1 -->
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/50 flex flex-col gap-2">
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>Grupo A</span>
+              <span>Atlanta Stadium 🇺🇸</span>
+            </div>
+            <div class="flex justify-between items-center my-1">
+              <span class="font-semibold text-sm flex items-center gap-1.5">🇨🇿 Rep. Checa</span>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">09:00 LT</span>
+              <span class="font-semibold text-sm flex items-center gap-1.5">Sudáfrica 🇿🇦</span>
+            </div>
+          </div>
+
+          <!-- Partido 2 -->
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/50 flex flex-col gap-2">
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>Grupo B</span>
+              <span>Los Angeles Stadium 🇺🇸</span>
+            </div>
+            <div class="flex justify-between items-center my-1">
+              <span class="font-semibold text-sm flex items-center gap-1.5">🇨🇭 Suiza</span>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">12:00 LT</span>
+              <span class="font-semibold text-sm flex items-center gap-1.5">Bosnia y H. 🇧🇦</span>
+            </div>
+          </div>
+
+          <!-- Partido 3 -->
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800/50 flex flex-col gap-2">
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>Grupo B</span>
+              <span>BC Place (Vancouver) 🇨🇦</span>
+            </div>
+            <div class="flex justify-between items-center my-1">
+              <span class="font-semibold text-sm flex items-center gap-1.5">🇨🇦 Canadá</span>
+              <span class="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">15:00 LT</span>
+              <span class="font-semibold text-sm flex items-center gap-1.5">Catar 🇶🇦</span>
+            </div>
+          </div>
+
+          <!-- Partido 4 (DESTACADO) -->
+          <div class="bg-emerald-950/20 p-3 rounded-xl border border-emerald-500/30 flex flex-col gap-2 relative">
+            <div class="absolute -top-2 -right-2 bg-yellow-500 text-slate-950 font-bold text-[8px] px-1.5 py-0.5 rounded uppercase">Destacado</div>
+            <div class="flex justify-between text-[11px] text-emerald-400 font-medium">
+              <span>Grupo A</span>
+              <span>Estadio Guadalajara 🇲🇽</span>
+            </div>
+            <div class="flex justify-between items-center my-1">
+              <span class="font-bold text-sm flex items-center gap-1.5">🇲🇽 México</span>
+              <span class="text-xs font-bold text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded">18:00 LT</span>
+              <span class="font-bold text-sm flex items-center gap-1.5">Corea del Sur 🇰🇷</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: VENTANA DE CHAT -->
+    <section class="lg:col-span-8 flex flex-col h-[calc(100vh-8rem)] bg-slate-900/40 rounded-3xl border border-slate-800 overflow-hidden relative">
+      
+      <!-- Cabecera del Chat -->
+      <div class="px-5 py-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-emerald-500/10">
+              🤖
+            </div>
+            <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-100">MundialBot 2026</h3>
+            <span class="text-xs text-emerald-400 flex items-center gap-1">
+              Conectado a Google Search para datos en vivo
+            </span>
+          </div>
+        </div>
+        <!-- Botón Limpiar Chat -->
+        <button onclick="clearChat()" title="Limpiar chat" class="p-2 text-slate-400 hover:text-red-400 transition rounded-lg hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mensajes del Chat -->
+      <div id="chatMessages" class="flex-1 p-5 overflow-y-auto space-y-4">
+        <!-- Mensaje de Bienvenida del Bot -->
+        <div class="flex items-start gap-3 max-w-[85%]">
+          <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0">🤖</div>
+          <div class="bg-slate-800 text-slate-100 p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-700/50 leading-relaxed text-sm">
+            <p class="font-semibold text-emerald-400 mb-1">¡Hola fanático del fútbol! 👋</p>
+            <p>Soy tu asistente inteligente para la <strong>Copa Mundial de la FIFA 2026</strong>. Como hoy es <strong>18 de junio de 2026</strong>, el torneo está en pleno desarrollo con increíbles partidos en la fase de grupos.</p>
+            <p class="mt-2">¿Quieres saber cómo van las tablas, los resultados de ayer, estadísticas o detalles de los estadios? ¡Escríbeme o pulsa una de las preguntas rápidas de abajo!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cargador de Respuesta / Typing Indicator -->
+      <div id="typingIndicator" class="hidden px-5 py-3 flex items-center gap-2 text-slate-400 text-xs">
+        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0 animate-bounce">🤖</div>
+        <div class="bg-slate-800/50 border border-slate-800 px-4 py-2 rounded-full flex items-center gap-1.5">
+          <span>Pensando y buscando en Google</span>
+          <span class="flex gap-1">
+            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span>
+            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping" style="animation-delay: 0.2s"></span>
+            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping" style="animation-delay: 0.4s"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Contenedor Inferior: Sugerencias y Campo de Entrada -->
+      <div class="p-4 bg-slate-900/60 border-t border-slate-800">
+        
+        <!-- Chips de Sugerencia -->
+        <div class="flex gap-2 overflow-x-auto pb-3 scrollbar-none" id="suggestionChips">
+          <button onclick="askPreset('¿Qué partidos se juegan hoy y a qué hora?')" class="flex-shrink-0 text-xs bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 text-slate-300 px-3.5 py-1.5 rounded-full border border-slate-700 transition">
+            📅 Partidos de hoy
+          </button>
+          <button onclick="askPreset('¿Cuáles son los grupos y cómo es el nuevo formato de 48 equipos?')" class="flex-shrink-0 text-xs bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 text-slate-300 px-3.5 py-1.5 rounded-full border border-slate-700 transition">
+            🏆 Formato y Grupos
+          </button>
+          <button onclick="askPreset('¿Cómo quedó la fecha inaugural del mundial y los partidos de México, Estados Unidos y Canadá?')" class="flex-shrink-0 text-xs bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 text-slate-300 px-3.5 py-1.5 rounded-full border border-slate-700 transition">
+            🏟️ Resultados del Debut
+          </button>
+          <button onclick="askPreset('Dime las sedes oficiales y estadios en México')" class="flex-shrink-0 text-xs bg-slate-800 hover:bg-slate-700 hover:text-emerald-300 text-slate-300 px-3.5 py-1.5 rounded-full border border-slate-700 transition">
+            🇲🇽 Sedes de México
+          </button>
+        </div>
+
+        <!-- Formulario de Entrada -->
+        <form id="chatForm" onsubmit="handleSendMessage(event)" class="flex gap-2">
+          <input 
+            type="text" 
+            id="userInput" 
+            placeholder="Pregúntame resultados, grupos, sedes..." 
+            class="flex-1 bg-slate-950 border border-slate-800 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm focus:outline-none transition text-slate-100"
+            required
+            autocomplete="off"
+          >
+          <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold px-5 py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/10">
+            <span>Enviar</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-slate-900 bg-slate-950/80 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>© 2026 MundialBot - Desarrollado en vivo durante la Copa del Mundo 2026.</p>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 bg-emerald-500 rounded-full"></span>
+        <span>Google Search Grounding Activo</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LÓGICA DE JAVASCRIPT & GEMINI API INTEGRATION -->
+  <script>
+    // Configuración Inicial de la API
+    const apiKey = ""; // API key proporcionada en tiempo de ejecución
+    const chatMessagesContainer = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const userInput = document.getElementById('userInput');
+    const typingIndicator = document.getElementById('typingIndicator');
+
+    // Historial de conversación
+    let chatHistory = [
+      {
+        sender: 'model',
+        text: '¡Hola fanático del fútbol! 👋 Soy tu asistente inteligente para la Copa Mundial de la FIFA 2026. Como hoy es jueves 18 de junio de 2026, el torneo está en pleno desarrollo con increíbles partidos en la fase de grupos.'
+      }
+    ];
+
+    // Prompt del sistema contextual para el Mundial 2026
+    const systemPrompt = `
+      Eres "MundialBot 2026", un asistente virtual entusiasta, experto y amigable especializado en la Copa Mundial de la FIFA 2026.
+      
+      CONTEXTO IMPORTANTE DEL MUNDIAL:
+      - Fecha Actual: Hoy es jueves 18 de junio de 2026 (durante la fase de grupos del Mundial).
+      - Países Anfitriones: Estados Unidos (11 sedes), México (3 sedes: CDMX, Guadalajara, Monterrey), Canadá (2 sedes: Vancouver, Toronto).
+      - Formato Histórico: Es el primer mundial con 48 selecciones clasificadas, divididas en 12 grupos de 4 equipos cada uno. Habrá ronda de 16avos de final.
+      - Partidos de Hoy (Jueves 18 de junio de 2026):
+        1. República Checa vs. Sudáfrica (Grupo A) - Atlanta Stadium (Georgia, EE.UU.)
+        2. Suiza vs. Bosnia y Herzegovina (Grupo B) - Los Angeles Stadium (California, EE.UU.)
+        3. Canadá vs. Catar (Grupo B) - BC Place Stadium (Vancouver, Canadá)
+        4. México vs. Corea del Sur (Grupo A) - Estadio Guadalajara (Zapopan, México)
+      
+      DIRECTRICES DE RESPUESTA:
+      - Tienes activa la herramienta de Google Search para buscar información al día sobre los resultados de ayer, alineaciones, lesionados, goleadores o cualquier dato actual de la copa. ¡Aprovéchala!
+      - Tu tono debe ser deportivo, alegre, claro y dinámico.
+      - Responde siempre en español fluido.
+      - Estructura las respuestas largas usando viñetas o negritas para facilitar la lectura rápida en dispositivos.
+      - Al final de las respuestas que usen Google Search, si obtienes fuentes de información valiosas, menciónalas brevemente para dar veracidad al usuario.
+    `;
+
+    // Función para desplazarse al final del chat
+    function scrollToBottom() {
+      chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+    }
+
+    // Agregar mensaje a la pantalla de forma estética
+    function appendMessage(sender, text, sources = null) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `flex items-start gap-3 max-w-[85%] ${sender === 'user' ? 'ml-auto flex-row-reverse' : ''}`;
+      
+      const avatar = sender === 'user' ? '👤' : '🤖';
+      const bgClass = sender === 'user' 
+        ? 'bg-emerald-600 text-slate-950 font-medium rounded-2xl rounded-tr-none' 
+        : 'bg-slate-800 text-slate-100 rounded-2xl rounded-tl-none border border-slate-700/50';
+
+      // Reemplazar saltos de línea con <br> y procesar markdown básico (* o **)
+      let formattedText = text
+        .replace(/\n/g, '<br>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+      let sourcesHtml = '';
+      if (sources && sources.length > 0) {
+        sourcesHtml = `
+          <div class="mt-3 pt-2 border-t border-slate-700/50 text-[11px] text-slate-400">
+            <span class="font-bold text-emerald-400">Fuentes consultadas 🌐:</span>
+            <ul class="list-disc list-inside mt-1 space-y-0.5">
+              ${sources.slice(0, 3).map(src => `<li><a href="${src.uri}" target="_blank" class="hover:underline text-teal-300">${src.title || 'Enlace externo'}</a></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      messageDiv.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0">${avatar}</div>
+        <div class="${bgClass} p-4 shadow-md leading-relaxed text-sm">
+          ${sender !== 'user' ? `<p class="font-bold text-emerald-400 text-xs mb-1">MundialBot</p>` : ''}
+          <div class="space-y-1">${formattedText}</div>
+          ${sourcesHtml}
+        </div>
+      `;
+
+      chatMessagesContainer.appendChild(messageDiv);
+      scrollToBottom();
+    }
+
+    // Función principal para enviar mensajes a Gemini con Exponential Backoff
+    async function sendMessageToGemini(userQuery) {
+      typingIndicator.classList.remove('hidden');
+      scrollToBottom();
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+      
+      // Mapear historial al formato requerido por Gemini
+      const contentsPayload = chatHistory.map(msg => ({
+        role: msg.sender === 'user' ? 'user' : 'model',
+        parts: [{ text: msg.text }]
+      }));
+
+      // Añadir la pregunta actual al payload de contenidos
+      contentsPayload.push({
+        role: 'user',
+        parts: [{ text: userQuery }]
+      });
+
+      const payload = {
+        contents: contentsPayload,
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        tools: [{ "google_search": {} }]
+      };
+
+      let delay = 1000;
+      let success = false;
+      let responseData = null;
+
+      // Reintentos con exponencial backoff
+      for (let attempt = 0; attempt < 5; attempt++) {
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          
+          if (response.ok) {
+            responseData = await response.json();
+            success = true;
+            break;
+          }
+        } catch (error) {
+          // Fallo silencioso en reintentos
+        }
+        await new Promise(resolve => setTimeout(resolve, delay));
+        delay *= 2;
+      }
+
+      typingIndicator.classList.add('hidden');
+
+      if (success && responseData) {
+        const botResponseText = responseData.candidates?.[0]?.content?.parts?.[0]?.text || "Disculpa, no pude procesar la información. ¿Podrías volver a preguntarme?";
+        
+        // Extraer fuentes de búsqueda en Google
+        const attributions = responseData.candidates?.[0]?.groundingMetadata?.groundingAttributions?.map(a => ({
+          uri: a.web?.uri,
+          title: a.web?.title
+        })) || [];
+
+        // Guardar en el historial local
+        chatHistory.push({ sender: 'user', text: userQuery });
+        chatHistory.push({ sender: 'model', text: botResponseText });
+
+        appendMessage('model', botResponseText, attributions);
+      } else {
+        appendMessage('model', "⚽ ¡Uf! Parece que el servidor está sobrecargado por el tráfico de fanáticos. Por favor, inténtalo de nuevo en unos segundos.");
+      }
+    }
+
+    // Manejar envío del formulario
+    function handleSendMessage(event) {
+      if (event) event.preventDefault();
+      const messageText = userInput.value.trim();
+      if (!messageText) return;
+
+      // Añadir mensaje visual de usuario de inmediato
+      appendMessage('user', messageText);
+      userInput.value = '';
+
+      // Llamar a la API
+      sendMessageToGemini(messageText);
+    }
+
+    // Preguntas rápidas de los chips de sugerencia
+    function askPreset(question) {
+      userInput.value = question;
+      handleSendMessage();
+    }
+
+    // Limpiar el historial del chat
+    function clearChat() {
+      chatMessagesContainer.innerHTML = '';
+      chatHistory = [];
+      appendMessage('model', '¡Historial de conversación reiniciado! Pregúntame lo que quieras sobre el Mundial de Fútbol de la FIFA 2026. ⚽');
+    }
+  </script>
+</body>
+</html>
